@@ -10,7 +10,7 @@ module.exports = {
     headline: "Developer & artist",
     // One string per paragraph. Placeholders: replace with your own words.
     bio: [
-      "I'm a full stack engineer relocating to Boston.",
+      "I'm a full stack engineer.",
       "Let's work together!",
     ],
     // Put a photo in /static (e.g. static/me.jpg) and set photo: "/me.jpg". Leave "" for none.

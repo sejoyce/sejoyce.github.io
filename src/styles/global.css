@@ -128,7 +128,7 @@ main { display: block; }
 }
 @media (min-width: 880px) {
   /* The head leaves room underneath for the carousel strip, which sits low in the photo's height. */
-  .hero-head { padding-bottom: 92px; }
+  .hero-head { padding-bottom: 56px; }
   .hero-grid.has-photo {
     grid-template-columns: minmax(0, 1fr) 240px; column-gap: 64px;
     grid-template-areas: "head photo";
@@ -152,26 +152,26 @@ main { display: block; }
   .portrait img, .portrait .gatsby-image-wrapper { border-radius: 120px 120px 14px 14px; }
 }
 
-/* Slow carousel of the things I do: in the flow under the intro on phones, behind the photo on wide screens. */
+/* Slow carousel of the things I do: in the flow under the intro on phones, behind the photo on wide screens.
+   Size: change font-size on .tk-grp (everything scales from it). Speed: change animation-duration on .tk-track
+   (seconds for one full loop; bigger = slower). A loop is about 38em wide, so px per second = 38 x font px / seconds. */
 .ticker {
   position: relative; z-index: 0; margin-top: 24px; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
-.tk-track { display: flex; width: max-content; animation: tk 40s linear infinite; }
-.tk-grp { display: flex; align-items: center; flex: none; gap: 28px; padding-right: 28px; }
+.tk-track { display: flex; width: max-content; animation: tk 35s linear infinite; }
+.tk-grp { display: flex; align-items: center; flex: none; font-size: 2rem; gap: 0.55em; padding-right: 0.55em; }
 .tk-w {
   font-family: var(--display); font-weight: 800; letter-spacing: -0.035em; white-space: nowrap;
-  font-size: 2.75rem; line-height: 56px; color: var(--ticker-ink);
+  font-size: 1em; line-height: 1.2; color: var(--ticker-ink);
 }
-.tk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mark-solid); flex: none; }
+.tk-dot { width: 0.22em; height: 0.22em; border-radius: 50%; background: var(--mark-solid); flex: none; }
 @keyframes tk { to { transform: translateX(-50%); } }
 @media (min-width: 880px) {
   .ticker { position: absolute; left: 0; right: 0; bottom: 64px; margin-top: 0; }
-  .tk-track { animation-duration: 48s; }
-  .tk-grp { gap: 40px; padding-right: 40px; }
-  .tk-w { font-size: 4.5rem; line-height: 84px; }
-  .tk-dot { width: 16px; height: 16px; }
+  .tk-track { animation-duration: 38s; }
+  .tk-grp { font-size: 2.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .tk-track { animation: none; } }
 

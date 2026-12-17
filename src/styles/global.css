@@ -135,7 +135,7 @@ main { display: block; }
     grid-template-columns: minmax(0, 1fr) 240px; column-gap: 64px; align-items: start;
     grid-template-areas: "head photo" "body photo";
   }
-  /* The photo hangs down into the carousel strip below the intro. */
+  /* The photo hangs down past the bottom of the carousel strip, so the strip is hidden behind it top to bottom. */
   .hero-grid.has-photo .portrait { align-self: end; margin-bottom: -90px; }
 }
 .hero h1 {
@@ -174,10 +174,10 @@ main { display: block; }
 .tk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mark-solid); flex: none; }
 @keyframes tk { to { transform: translateX(-50%); } }
 @media (min-width: 880px) {
-  .ticker { position: absolute; left: 0; right: 0; bottom: 20px; margin-top: 0; }
+  .ticker { position: absolute; left: 0; right: 0; bottom: 74px; margin-top: 0; }
   .tk-track { animation-duration: 48s; }
   .tk-grp { gap: 40px; padding-right: 40px; }
-  .tk-w { font-size: 5.25rem; line-height: 100px; }
+  .tk-w { font-size: 4.5rem; line-height: 84px; }
   .tk-dot { width: 16px; height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .tk-track { animation: none; } }

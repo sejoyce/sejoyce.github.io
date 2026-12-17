@@ -10,7 +10,6 @@
   --chip-ink: #5b2a72;
   --greet: #7b6a85;
   --name: #3b1f4a;
-  --bio: #4a3a55;
   --mark: rgba(245, 180, 30, 0.5);
   --mark-solid: #f5b41e;
   --ticker-ink: rgba(123, 106, 133, 0.2);
@@ -33,7 +32,6 @@
   --chip-ink: #e0bff2;
   --greet: #b3a3bd;
   --name: #f3ecf5;
-  --bio: #d7c9de;
   --mark: rgba(245, 180, 30, 0.38);
   --mark-solid: #f5b41e;
   --ticker-ink: rgba(243, 236, 245, 0.1);
@@ -119,38 +117,33 @@ main { display: block; }
 
 /* ---------- home: hero ---------- */
 .hero { position: relative; overflow: hidden; padding: 36px 0 28px; }
-@media (min-width: 880px) { .hero { padding: 56px 0 156px; } }
+@media (min-width: 880px) { .hero { padding: 56px 0; } }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
 .hero-head { grid-area: head; }
-.hero-body { grid-area: body; margin-top: 20px; }
-@media (min-width: 880px) { .hero-body { margin-top: 30px; } }
 .portrait { grid-area: photo; margin: 0; position: relative; z-index: 2; }
-/* With a photo: on phones it sits beside the name (small); on wide screens it sits beside the whole intro (large). */
+/* With a photo: small beside the greeting on phones, large on wide screens. */
 .hero-grid.has-photo {
   grid-template-columns: minmax(0, 1fr) 96px; column-gap: 16px; align-items: center;
-  grid-template-areas: "head photo" "body body";
+  grid-template-areas: "head photo";
 }
 @media (min-width: 880px) {
+  /* The head leaves room underneath for the carousel strip, which sits low in the photo's height. */
+  .hero-head { padding-bottom: 92px; }
   .hero-grid.has-photo {
-    grid-template-columns: minmax(0, 1fr) 240px; column-gap: 64px; align-items: start;
-    grid-template-areas: "head photo" "body photo";
+    grid-template-columns: minmax(0, 1fr) 240px; column-gap: 64px;
+    grid-template-areas: "head photo";
   }
-  /* The photo hangs down past the bottom of the carousel strip, so the strip is hidden behind it top to bottom. */
-  .hero-grid.has-photo .portrait { align-self: end; margin-bottom: -90px; }
 }
 .hero h1 {
   margin: 0; font-family: var(--display); font-weight: 300; letter-spacing: -0.035em; line-height: 1.1;
   font-size: clamp(2.25rem, 9vw, 4.25rem); color: var(--greet);
 }
+@media (min-width: 880px) { .hero h1 { font-size: 5.5rem; } }
 .hero h1 .name {
   font-weight: 800; color: var(--name);
   background: linear-gradient(transparent 70%, var(--mark) 70%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.bio { max-width: 36rem; }
-.bio p { margin: 0 0 14px; font-size: 1.0625rem; line-height: 1.7; color: var(--bio); }
-@media (min-width: 880px) { .bio p { font-size: 1.125rem; } }
-.bio p:last-child { margin-bottom: 0; }
 .portrait img, .portrait .gatsby-image-wrapper {
   display: block; width: 100%; max-width: 240px; aspect-ratio: 4 / 5; object-fit: cover;
   border-radius: 48px 48px 8px 8px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--chip);
@@ -174,7 +167,7 @@ main { display: block; }
 .tk-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--mark-solid); flex: none; }
 @keyframes tk { to { transform: translateX(-50%); } }
 @media (min-width: 880px) {
-  .ticker { position: absolute; left: 0; right: 0; bottom: 74px; margin-top: 0; }
+  .ticker { position: absolute; left: 0; right: 0; bottom: 64px; margin-top: 0; }
   .tk-track { animation-duration: 48s; }
   .tk-grp { gap: 40px; padding-right: 40px; }
   .tk-w { font-size: 4.5rem; line-height: 84px; }

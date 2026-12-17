@@ -9,10 +9,7 @@ module.exports = {
     siteUrl: "https://sejoyce.github.io",
     headline: "Developer & artist",
     // One string per paragraph. Placeholders: replace with your own words.
-    bio: [
-      "I'm a full stack engineer.",
-      "Let's work together!",
-    ],
+    bio: [],
     // Put a photo in /static (e.g. static/me.jpg) and set photo: "/me.jpg". Leave "" for none.
     photo: "me.jpg",
     photoAlt: "Portrait of Sarah",

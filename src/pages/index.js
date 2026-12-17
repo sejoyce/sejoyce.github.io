@@ -86,18 +86,13 @@ export default function HomePage({ data }) {
             <h1 id="name">
               Hello, I'm <span className="name">{m.name}</span>
             </h1>
+            <p className="sr-only">Things I do: {ROLES.join(", ")}.</p>
           </div>
           {m.photo && (
             <figure className="portrait">
               <img src={m.photo} alt={m.photoAlt || ""} />
             </figure>
           )}
-          <div className="hero-body">
-            <div className="bio">
-              {m.bio.map((p, i) => <p key={i}>{p}</p>)}
-              <p className="sr-only">Things I do: {ROLES.join(", ")}.</p>
-            </div>
-          </div>
         </div>
         <Ticker />
       </section>
@@ -111,7 +106,7 @@ export default function HomePage({ data }) {
               More on GitHub ↗
             </a>
           </div>
-          <p className="section-lede">Things I've built and published.</p>
+          <p className="section-lede"></p>
           {projects.length ? (
             <div className="cards">
               {projects.map((p) => <ProjectCard p={p} key={p.title} />)}
@@ -132,7 +127,6 @@ export const query = graphql`
     site {
       siteMetadata {
         name
-        bio
         photo
         photoAlt
         github

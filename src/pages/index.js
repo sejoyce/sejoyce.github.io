@@ -4,6 +4,27 @@ import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 
+// The words that scroll slowly across the top of the page. Edit this list to change them.
+const ROLES = ["Developer", "Artist", "Painter", "Tinkerer", "Language learner"];
+
+function Ticker() {
+  const group = ROLES.map((r) => (
+    <React.Fragment key={r}>
+      <span className="tk-w">{r}</span>
+      <span className="tk-dot" />
+    </React.Fragment>
+  ));
+  // Decorative: the same list is also given to screen readers once, in the intro.
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="tk-track">
+        <div className="tk-grp">{group}</div>
+        <div className="tk-grp">{group}</div>
+      </div>
+    </div>
+  );
+}
+
 const yearOf = (date) => (date ? String(date).slice(0, 4) : "");
 
 function ProjectCard({ p }) {
@@ -62,21 +83,23 @@ export default function HomePage({ data }) {
       <section id="about" className="hero" aria-labelledby="name">
         <div className={`wrap hero-grid${m.photo ? " has-photo" : ""}`}>
           <div className="hero-head">
-            <p className="eyebrow">Hello, I'm</p>
-            <h1 id="name">{m.name}</h1>
-            {m.headline && <p className="headline">{m.headline}</p>}
+            <h1 id="name">
+              Hello, I'm <span className="name">{m.name}</span>
+            </h1>
           </div>
           {m.photo && (
-            <figure className="portrait" style={{ margin: 0 }}>
+            <figure className="portrait">
               <img src={m.photo} alt={m.photoAlt || ""} />
             </figure>
           )}
           <div className="hero-body">
             <div className="bio">
               {m.bio.map((p, i) => <p key={i}>{p}</p>)}
+              <p className="sr-only">Things I do: {ROLES.join(", ")}.</p>
             </div>
           </div>
         </div>
+        <Ticker />
       </section>
 
       {/* ---- Projects ---- */}
@@ -109,7 +132,6 @@ export const query = graphql`
     site {
       siteMetadata {
         name
-        headline
         bio
         photo
         photoAlt

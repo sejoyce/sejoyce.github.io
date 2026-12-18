@@ -4,26 +4,12 @@ import { GatsbyImage, getImage } from "gatsby-plugin-image";
 import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 
-// The words that scroll slowly across the top of the page. Edit this list to change them.
-const ROLES = ["Developing", "Hiking", "Painting", "Running", "Sewing", "Cooking", "Language learning", "Rock climbing", "Reading", "Baking", "Camping", "Cat training"];
-
-function Ticker() {
-  const group = ROLES.map((r) => (
-    <React.Fragment key={r}>
-      <span className="tk-w">{r}</span>
-      <span className="tk-dot" />
-    </React.Fragment>
-  ));
-  // Decorative: the same list is also given to screen readers once, in the intro.
-  return (
-    <div className="ticker" aria-hidden="true">
-      <div className="tk-track">
-        <div className="tk-grp">{group}</div>
-        <div className="tk-grp">{group}</div>
-      </div>
-    </div>
-  );
-}
+// What I do, shown as faint lines under the greeting. Each inner list is one line: edit, add or remove freely.
+const ROLE_LINES = [
+  ["Developer", "Runner", "Painter"],
+  ["Crafter", "Language learner"],
+  ["Rock climber", "Hiker", "Baker"],
+];
 
 const yearOf = (date) => (date ? String(date).slice(0, 4) : "");
 
@@ -86,15 +72,29 @@ export default function HomePage({ data }) {
             <h1 id="name">
               Hello, I'm <span className="name">{m.name}</span>
             </h1>
-            <p className="sr-only">Things I do: {ROLES.join(", ")}.</p>
           </div>
           {m.photo && (
             <figure className="portrait">
               <img src={m.photo} alt={m.photoAlt || ""} />
             </figure>
           )}
+          <ul className="roles" aria-label="Things I do">
+            {ROLE_LINES.map((line, i) => (
+              <li className="roles-line" key={i}>
+                {line.map((r, j) => (
+                  <React.Fragment key={r}>
+                    {j > 0 && (
+                      <span className="roles-dot">
+                        <span className="sr-only">, </span>
+                      </span>
+                    )}
+                    <span>{r}</span>
+                  </React.Fragment>
+                ))}
+              </li>
+            ))}
+          </ul>
         </div>
-        <Ticker />
       </section>
 
       {/* ---- Projects ---- */}
@@ -106,7 +106,7 @@ export default function HomePage({ data }) {
               More on GitHub ↗
             </a>
           </div>
-          <p className="section-lede"></p>
+          <p className="section-lede">Things I've built and published.</p>
           {projects.length ? (
             <div className="cards">
               {projects.map((p) => <ProjectCard p={p} key={p.title} />)}

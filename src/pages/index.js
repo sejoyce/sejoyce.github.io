@@ -5,7 +5,7 @@ import Layout from "../components/Layout";
 import Seo from "../components/Seo";
 
 // The words that scroll slowly across the top of the page. Edit this list to change them.
-const ROLES = ["Developer", "Painter", "Language learner", "Rock climber"];
+const ROLES = ["Developing", "Hiking", "Painting", "Running", "Sewing", "Cooking", "Language learning", "Rock climbing", "Reading", "Baking", "Camping", "Cat training"];
 
 function Ticker() {
   const group = ROLES.map((r) => (
